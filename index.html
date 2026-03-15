@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zorvstone AI | Founder: Rizwan Hasan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body { background-color: #0f172a; color: #f8fafc; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+        /* Header */
+        header { background-color: #1e293b; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: #f8fafc; font-size: 0.9rem; font-weight: 400; background: #334155; padding: 3px 8px; border-radius: 5px; }
+        .header-actions button { background: none; border: none; color: #cbd5e1; font-size: 1.2rem; cursor: pointer; margin-left: 15px; transition: 0.2s; }
+        .header-actions button:hover { color: #ef4444; }
+        .header-actions .share-btn:hover { color: #10b981; }
+
+        /* Chat Area */
+        .chat-container { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        
+        .message { max-width: 80%; padding: 12px 18px; border-radius: 12px; line-height: 1.5; font-size: 0.95rem; }
+        .bot-message { background-color: #1e293b; color: #e2e8f0; align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid #334155; }
+        .user-message { background-color: #38bdf8; color: #0f172a; align-self: flex-end; border-bottom-right-radius: 2px; font-weight: 500; }
+
+        /* Input Section */
+        .input-section { padding: 15px 20px; background-color: #0f172a; border-top: 1px solid #334155; }
+        
+        /* AI Modes */
+        .modes-bar { display: flex; gap: 10px; margin-bottom: 15px; overflow-x: auto; padding-bottom: 5px; }
+        .modes-bar::-webkit-scrollbar { height: 4px; }
+        .modes-bar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        .mode-btn { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+        .mode-btn.active, .mode-btn:hover { background: #38bdf8; color: #0f172a; font-weight: 600; border-color: #38bdf8; }
+
+        /* Input Box */
+        .input-wrapper { display: flex; gap: 10px; background-color: #1e293b; padding: 10px 15px; border-radius: 25px; align-items: center; border: 1px solid #334155; }
+        .input-wrapper input { flex: 1; background: transparent; border: none; color: white; font-size: 1rem; outline: none; }
+        .input-wrapper input::placeholder { color: #64748b; }
+        
+        .icon-btn { background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; }
+        .icon-btn:hover { color: #38bdf8; }
+        .send-btn { background: #38bdf8; color: #0f172a; padding: 8px 15px; border-radius: 20px; border: none; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .send-btn:hover { background: #0284c7; color: white; }
+
+        /* Footer Disclaimer */
+        footer { background-color: #0f172a; text-align: center; padding: 10px; font-size: 0.75rem; color: #64748b; }
+        footer a { color: #38bdf8; text-decoration: none; margin: 0 5px; }
+        footer a:hover { text-decoration: underline; }
+        .disclaimer-text { font-weight: 500; margin-top: 5px; color: #94a3b8; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Zorvstone <span>Beta</span></div>
+        <div class="header-actions">
+            <button class="share-btn" onclick="shareChat()" title="Share Chat">📤 Share</button>
+            <button class="delete-btn" onclick="clearChat()" title="Delete Chat">🗑️ Clear</button>
+        </div>
+    </header>
+
+    <div class="chat-container" id="chat-box">
+        <div class="message bot-message">
+            Hello! I am <b>Zorvstone AI</b>. I am unbiased, strictly factual, and programmed to give exact answers. I can solve complex problems, write notes, and even generate images. How can I help you today?
+        </div>
+    </div>
+
+    <div class="input-section">
+        
+        <div class="modes-bar">
+            <button class="mode-btn active" onclick="setMode(this)">⚡ Fast</button>
+            <button class="mode-btn" onclick="setMode(this)">🧠 Think</button>
+            <button class="mode-btn" onclick="setMode(this)">🔍 Research</button>
+            <button class="mode-btn" onclick="setMode(this)">📚 Homework</button>
+            <button class="mode-btn" onclick="setMode(this)">📝 Notes</button>
+            <button class="mode-btn" style="color: #f472b6; border-color: #f472b6;" onclick="setMode(this)">🎨 Generate Image</button>
+        </div>
+
+        <div class="input-wrapper">
+            <button class="icon-btn" title="Upload Image/File" onclick="alert('Image upload feature will open gallery!')">📎</button>
+            <input type="text" id="user-input" placeholder="Ask Zorvstone anything..." onkeypress="handleEnter(event)">
+            <button class="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <footer>
+        <div>&copy; 2026 Zorvstone AI | Created by <b>Founder Rizwan Hasan</b></div>
+        <div style="margin-top: 5px;">
+            <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+        </div>
+        <div class="disclaimer-text">
+            ⚠️ Zorvstone is an AI, can make mistakes so double check it. No vulgarity allowed.
+        </div>
+    </footer>
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        let currentMode = "Fast";
+
+        // Select AI Mode
+        function setMode(btn) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentMode = btn.innerText;
+        }
+
+        // Handle Enter Key
+        function handleEnter(event) {
+            if (event.key === 'Enter') { sendMessage(); }
+        }
+
+        // Send Message Logic
+        function sendMessage() {
+            let text = userInput.value.trim();
+            if (text === "") return;
+
+            // Add User Message
+            addMessage(text, "user-message");
+            userInput.value = "";
+
+            // Simulate AI Thinking & Responding
+            setTimeout(() => {
+                let response = generateAIResponse(text);
+                addMessage(response, "bot-message");
+            }, 1000); // 1 second delay
+        }
+
+        // Add message to chat box
+        function addMessage(text, className) {
+            let msgDiv = document.createElement('div');
+            msgDiv.className = `message ${className}`;
+            msgDiv.innerHTML = text;
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight; // Auto-scroll to bottom
+        }
+
+        // Dummy AI Logic (For UI Testing)
+        function generateAIResponse(text) {
+            text = text.toLowerCase();
+            
+            // Safety/Vulgarity Check Simulation
+            const badWords = ["badword1", "abuse", "vulgar"];
+            if (badWords.some(word => text.includes(word))) {
+                return "I am programmed to be helpful, strictly factual, and unbiased. I do not engage in or tolerate vulgarity or offensive content.";
+            }
+
+            if (currentMode.includes("Generate Image")) {
+                return `🎨 [Generating high-quality original image for: "${text}"]... <br><br><i>(Image will appear here in the real version)</i>`;
+            } else if (currentMode.includes("Think")) {
+                return `🤔 Let me think deeply about that... <br> Based on logic and unbiased facts, here is the detailed answer to "${text}".`;
+            } else {
+                return `⚡ Fast Response: You asked about "${text}". As Zorvstone, I analyze all data to give you the exact, unbiased truth.`;
+            }
+        }
+
+        // Clear Chat
+        function clearChat() {
+            if (confirm("Are you sure you want to delete this chat history?")) {
+                chatBox.innerHTML = `<div class="message bot-message">Chat history cleared. How can Zorvstone help you now?</div>`;
+            }
+        }
+
+        // Share Chat
+        function shareChat() {
+            alert("Share link generated! You can now send this conversation to others.");
+        }
+    </script>
+</body>
+</html>
